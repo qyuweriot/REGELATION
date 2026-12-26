@@ -1,0 +1,82 @@
+{
+ "id": "title",
+ "name": "title",
+ "seed": 21,
+ "terrain": [
+  "S0 S0 S0 S0 S0 S1 S1 S1",
+  "S0 S0 S0 S0 S0 S0 S1 S1",
+  "I0 I0 S0 S0 S0 S0 S0 S0",
+  "I0 I0 I0 I0 I0 S0 S0 G0",
+  "I0 I0 I0 I0 I0 I0 I0 S0",
+  "I0 I0 I0 I0 I0 I0 I0 I0"
+ ],
+ "ice": [
+  [
+   5,
+   2,
+   0
+  ],
+  [
+   5,
+   3,
+   0
+  ],
+  [
+   5,
+   3,
+   1
+  ],
+  [
+   2,
+   3,
+   0
+  ]
+ ],
+ "start": [
+  4,
+  2,
+  0
+ ],
+ "look": {
+  "sky": "clear",
+  "sunEl": 7,
+  "sunAz": -6,
+  "sunColor": [
+   1,
+   0.6,
+   0.32
+  ],
+  "yaw": 8,
+  "pitch": 8.0,
+  "fov": 33,
+  "cam": [
+   1.55,
+   -4.6,
+   1.55
+  ],
+  "focus": [
+   4.5,
+   2.4,
+   0.4
+  ],
+  "fstop": 0.55,
+  "forest": 1.7,
+  "heroes": 0,
+  "laneW": 2.2,
+  "lane": -2.0,
+  "hill": 0.45,
+  "grass": 9,
+  "litter": 0.6,
+  "music": 0,
+  "gain": {
+   "sky": 0.19,
+   "sun": 4.5,
+   "exposure": 2.0,
+   "snow": 0.5,
+   "lamp": 2.6
+  },
+  "laneEnd": 9,
+  "rocks": 2,
+  "trackDepth": 0.22
+ }
+}

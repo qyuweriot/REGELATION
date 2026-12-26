@@ -1,0 +1,13 @@
+# 手元だけに置くもの（動画、作業の記録、試作）
+local/
+# 作り直せるもの
+out/
+復氷.app/
+node_modules/
+__pycache__/
+*.blend1
+# OS・エディタ・AI の道具が作るもの
+.DS_Store
+.claude/
+.vscode/
+.github/modernize/

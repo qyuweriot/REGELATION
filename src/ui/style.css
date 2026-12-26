@@ -1,0 +1,52 @@
+:root{color-scheme:dark;--light:#ffb469;--edge:clamp(24px,7vw,110px);--bottom:max(7vh,env(safe-area-inset-bottom),25px)}
+*{box-sizing:border-box}
+body{margin:0;background:#101b25;color:#f5f5f3;font:clamp(16px,1.25vw,21px)/1.85 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.12em;overflow:hidden;font-variant-numeric:proportional-nums}
+canvas,main{position:fixed;inset:0;width:100%;height:100%}
+canvas{touch-action:none}
+main{display:flex;flex-direction:column;justify-content:safe flex-end;align-items:flex-start;padding:5vh var(--edge) var(--bottom);background:linear-gradient(20deg,#08131df5,transparent 90%);overflow:auto}
+main:empty,aside:empty,nav:empty{display:none}
+main[data-mode=next]{background:radial-gradient(ellipse 34vw 30vh at bottom left,#10223490,transparent)}
+main[data-mode=next] button{font-size:1.5em}
+main[data-mode=loading]{background:none}
+main[data-mode=title]{background:linear-gradient(32deg,#0a1926cf,transparent 65%)}
+main[data-mode=settings],main[data-mode=select],main[data-mode=erase]{background:#0c1b29dc;justify-content:safe center}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(54px,min(8vw,12vh),118px);letter-spacing:.27em;line-height:1.35}
+small{display:block;color:#dce2e6;font-size:.66em;letter-spacing:.46em;margin:.5rem 0 5vh}
+h2{font-size:1.55em;letter-spacing:.18em;margin-bottom:1.4em}
+button,select,input{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:.42em 0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:hover:enabled,:focus-visible,select:hover{color:var(--light);outline:none}
+button:focus-visible::before{content:"・";position:absolute;transform:translateX(-110%)}
+button:disabled{opacity:.37;cursor:default}
+label{display:flex;align-items:center;justify-content:space-between;gap:1em;width:min(100%,24em);min-height:2.65em}
+label:focus-within{color:var(--light)}
+input,select{appearance:none;-webkit-appearance:none;border-radius:0;width:min(34vw,12rem)}
+/* a thread with a point of light on it */
+input[type=range]{height:1.6em;padding:0;background:linear-gradient(#f5f5f366,#f5f5f366) center/100% 1px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:.62em;height:.62em;border-radius:50%;background:currentColor;box-shadow:0 0 .7em .1em #ffb46900;transition:box-shadow .2s}
+input[type=range]::-moz-range-thumb{width:.62em;height:.62em;border:0;border-radius:50%;background:currentColor}
+input[type=range]:focus-visible::-webkit-slider-thumb,input[type=range]:hover::-webkit-slider-thumb{background:var(--light);box-shadow:0 0 .7em .1em #ffb46990}
+input[type=checkbox]{width:min(34vw,12rem);height:1.6em;padding:0;display:grid;place-items:center end}
+input[type=checkbox]::after{content:"しない";line-height:1.6}
+input[type=checkbox]:checked::after{content:"する"}
+select{text-align:right;text-align-last:right;padding:0}
+select option{color:#f5f5f3;background:#14283a}
+main[data-mode=select]{padding-top:4vh;padding-bottom:3vh}
+main[data-mode=select] h2{margin-bottom:.5em}
+section{display:grid;grid-template-columns:max-content 1fr;align-items:start;gap:clamp(.5em,1.6vh,1.5em) 2.6em;width:100%;overflow-y:auto;flex:0 1 auto;min-height:0;padding:1em .6em 1em 0;scrollbar-width:thin;scrollbar-color:#f5f5f340 transparent;-webkit-mask-image:linear-gradient(transparent,#000 1em,#000 calc(100% - 1.4em),transparent);mask-image:linear-gradient(transparent,#000 1em,#000 calc(100% - 1.4em),transparent)}
+h3{margin:0;font-weight:400;font-size:.92em;color:#dce2e6;padding-top:.2em}
+section div{display:grid;grid-template-columns:repeat(7,minmax(0,13.4vh));gap:1em clamp(10px,1.3vw,26px)}
+section button{position:relative;padding:0;font-size:.74em;line-height:1.6;letter-spacing:.1em}
+section button:focus-visible::before{content:none}
+section img{display:block;width:100%;aspect-ratio:1.6;object-fit:cover;margin-bottom:.45em;outline:1px solid transparent;outline-offset:3px;transition:outline-color .15s}
+section button:focus-visible img,section button:hover:enabled img{outline-color:var(--light)}
+section i{display:inline-block;background:var(--light);width:.34em;height:.34em;border-radius:50%;margin-left:.75em;vertical-align:middle}
+aside{position:fixed;left:var(--edge);bottom:var(--bottom);white-space:pre-line;pointer-events:none;background:radial-gradient(ellipse at bottom left,#102234bd,transparent 70%);padding:20vh 12vw var(--bottom) var(--edge);margin:0 0 calc(-1 * var(--bottom)) calc(-1 * var(--edge));width:100%}
+aside h2{margin:.15em 0}
+nav{position:fixed;top:max(1.5em,env(safe-area-inset-top));right:4vw;display:flex;gap:clamp(1em,2.2vw,3em);font-size:clamp(13px,1vw,17px);transition:opacity .35s;opacity:0;pointer-events:none}
+nav.show,nav:has(:focus-visible){opacity:1;pointer-events:auto}
+nav button{padding:.65em 0}
+@media(max-height:500px){main{font-size:14px}h2{margin-bottom:.4em}small{margin:.15em 0 1em}button{padding:.22em 0}}
+@media(max-width:820px){section{grid-template-columns:1fr;gap:.6em}section div{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:1em}}
+@media(prefers-reduced-motion:reduce){nav{transition:none}}
+body.reduced nav{transition:none}

@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf8><style>html,body{margin:0;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>
+<script type=module>
+import { createRenderer } from './renderer.js'
+const q=new URLSearchParams(location.search), id=q.get('plate')||'01', lv=await (await fetch('../../levels/'+(q.get('level')||'01')+'.json')).json()
+const r=await createRenderer(c,{base:'../../plates/'}); if(q.get('gain')) lv.look={...lv.look,gain:{...(lv.look?.gain),...JSON.parse(q.get('gain'))}}
+await r.loadPlate(id,lv)
+const ice=q.get('ice')?JSON.parse(q.get('ice')):lv.ice, b=q.get('ball')?JSON.parse(q.get('ball')):lv.start
+const K=p=>p.join(), S=new Set(ice.map(K)), D=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]], G=new Map(); let g=0
+for(const p of ice){ if(G.has(K(p)))continue; const st=[p]; G.set(K(p),g); while(st.length){ const a=st.pop(); for(const d of D){ const n=a.map((v,i)=>v+d[i]); if(S.has(K(n))&&!G.has(K(n))){G.set(K(n),g);st.push(n)} } } g++ }
+const f=+(q.get('seam')||0)
+window.F={t:+(q.get('t')||2),dt:0,cubes:ice.map((p,i)=>({p,g:G.get(K(p)),nb:D.reduce((m,d,j)=>m|(S.has(K(p.map((v,k)=>v+d[k])))?1<<j:0),0),fr:Array(6).fill(f),m:0})),ball:{p:[b[0]+.5,b[1]+.5,b[2]+.31],q:[.21,.13,.08,.965],r:.31},lamp:+(q.get('lamp')||1),fire:+(q.get('fire')||0),trail:q.get('trail')?JSON.parse(q.get('trail')):[],dust:[],fade:1,grid:+(q.get('grid')||0)}
+r.resize(); r.draw(F); r.finish(); let n=40,t0=performance.now(); for(let i=0;i<n;i++){F.t+=.016;r.draw(F)} r.finish(); window.ms=(performance.now()-t0)/n; window.R=r; document.title='ready'
+</script>
