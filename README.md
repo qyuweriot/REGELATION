@@ -9,13 +9,8 @@
 
 ## 遊ぶ
 
-[Node.js](https://nodejs.org) を入れ、このフォルダで次を動かす。
-
-```sh
-node tools/serve.js 8123
-```
-
-http://127.0.0.1:8123/ をブラウザで開く（WebGL2 が要る）。Mac では `tools/app/build.sh` で `復氷.app` を作ることもできる（Xcode のコマンドラインツールと Node.js が要る）。
+- **ブラウザで**：https://qyuweriot.github.io/REGELATION/ （WebGL2 が要る。パソコン向け）
+- **Mac のアプリで**：[Releases](https://github.com/qyuweriot/REGELATION/releases/latest) から `REGELATION-mac.zip` をダウンロードする（Apple シリコン）。初回の開き方もそこに書いてある
 
 | 操作 | |
 |---|---|
@@ -29,6 +24,16 @@ http://127.0.0.1:8123/ をブラウザで開く（WebGL2 が要る）。Mac で�
 | Esc | メニュー |
 
 氷・灯籠の動きの決まりは、面の中で短い文が出る。全面に解があることをソルバーで確かめてある。進み具合はブラウザ（アプリ）の中に残る。
+
+## 手元で動かす
+
+[Node.js](https://nodejs.org) を入れ、このフォルダで次を動かして http://127.0.0.1:8123/ を開く。
+
+```sh
+node tools/serve.js 8123
+```
+
+`復氷.app` は `tools/app/build.sh` で作る（Xcode のコマンドラインツールも要る）。`v1.0` のようなタグを push すると、GitHub が作って Releases に置く。
 
 ## 中身
 
@@ -63,6 +68,6 @@ Blender と素材は大きいので、このリポジトリには入れていな
 | `models/spruce.blend` | トウヒ。`tools/render/spruce_spray.py`、`spruce_lib.py` の順に作る |
 | `playwright/` | `playwright-core`（面えらびの小さい絵と動画を作るときだけ） |
 
-## 素材の出典
+## ライセンス
 
-[CREDITS.md](CREDITS.md)。素材はどれも CC0。
+[MIT](LICENSE)。使った素材はどれも CC0 で、出典は [CREDITS.md](CREDITS.md)。

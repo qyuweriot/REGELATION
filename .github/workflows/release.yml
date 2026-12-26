@@ -1,0 +1,18 @@
+# v1.0 のような印（タグ）を push すると、Mac のアプリを作って Releases に置く
+name: release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test test/
+      - run: tools/app/build.sh
+      - run: codesign --verify --deep --strict 復氷.app && ditto -c -k --keepParent 復氷.app REGELATION-mac.zip
+      - run: gh release create "$GITHUB_REF_NAME" REGELATION-mac.zip --title "復氷 $GITHUB_REF_NAME" --notes-file tools/app/release.md
+        env:
+          GH_TOKEN: ${{ github.token }}
